@@ -11,14 +11,20 @@ import os
 import streamlit as st
 import requests
 import json
+from dotenv import load_dotenv
 from textwrap import dedent
 from datetime import datetime
 import time
 
+load_dotenv()  # Load environment variables from .env file
+MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")
+
 # ----------------- Configuration -----------------
+
+
 DEFAULT_MODEL_ID = "mistral-small-2506"   # change if your Mistral console shows another id
 MISTRAL_API_URL = "https://api.mistral.ai/v1/chat/completions"
-MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")
+
 
 # System prompt: ensure skeptical, analytical, and professional poems with practical suggestions
 KELLY_SYSTEM_PROMPT = dedent("""
